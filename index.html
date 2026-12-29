@@ -95,7 +95,10 @@
     justify-content: center;
     padding: 10px 0;
     min-height: 0;
+    opacity: 0;
+    transition: opacity .25s ease;
   }
+  .boardwrap.on { opacity: 1; }
   .board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -182,7 +185,7 @@
     justify-content: center;
     gap: 18px;
     padding: 24px 22px calc(24px + env(safe-area-inset-bottom));
-    background: rgba(11,15,23,.86);
+    background: rgba(11,15,23,.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     text-align: center;
@@ -297,7 +300,7 @@
     <div class="stat end"><span class="k">أفضل</span><span class="v" id="bestV">0</span></div>
   </div>
 
-  <div class="boardwrap">
+  <div class="boardwrap" id="boardwrap">
     <div class="board" id="board" aria-label="لوحة اللعب"></div>
   </div>
 
@@ -312,7 +315,7 @@
     <button class="bigbtn" id="startBtn">ابدأ</button>
     <div class="bestline">
       <span>أفضل نتيجة <b id="homeBest">0</b></span>
-      <span>مرات لعبت <b id="homePlays">0</b></span>
+      <span>لعبت <b id="homePlays">0</b> مرة</span>
     </div>
   </section>
 
@@ -461,7 +464,10 @@
     }
   }
 
-  function setHud(on) { hud.classList.toggle("on", on); }
+  function setHud(on) {
+    hud.classList.toggle("on", on);
+    document.getElementById("boardwrap").classList.toggle("on", on);
+  }
   function setRound(n) { round = n; roundV.textContent = String(n); }
   function setBest() { bestV.textContent = String(best); homeBest.textContent = String(best); homePlays.textContent = String(plays); }
 
